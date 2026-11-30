@@ -1,26 +1,581 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   MANGA + ANALOG DARKROOM DESIGN SYSTEM
+   4 Safelight Themes: crimson (default), amber, silver, proof (light paper)
+   ========================================================================== */
+
+:root,
+html[data-theme="crimson"] {
+  --bg: #0b0b0e;
+  --bg-elevated: #121217;
+  --bg-panel: #16161d;
+  --bg-header: rgba(11, 11, 14, 0.88);
+  --fg: #f4f1ea;
+  --fg-muted: #a19d95;
+  --fg-subtle: #6e6b65;
+  --border: rgba(244, 241, 234, 0.14);
+  --border-strong: rgba(244, 241, 234, 0.32);
+  --accent: #e63946;
+  --accent-soft: rgba(230, 57, 70, 0.18);
+  --accent-glow: rgba(230, 57, 70, 0.35);
+  --accent-fg: #fff8f6;
+  --sprocket: #050507;
+  --grain-opacity: 0.065;
+  --halftone-color: rgba(244, 241, 234, 0.09);
+  --art-filter: grayscale(100%) contrast(1.18) brightness(0.92);
+  --art-tint: rgba(230, 57, 70, 0.22);
+}
+
+html[data-theme="amber"] {
+  --bg: #0c0a08;
+  --bg-elevated: #15120e;
+  --bg-panel: #1a1611;
+  --bg-header: rgba(12, 10, 8, 0.88);
+  --fg: #f6efe2;
+  --fg-muted: #aba08e;
+  --fg-subtle: #746a5c;
+  --border: rgba(246, 239, 226, 0.14);
+  --border-strong: rgba(246, 239, 226, 0.34);
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-glow: rgba(245, 158, 11, 0.32);
+  --accent-fg: #140f07;
+  --sprocket: #060504;
+  --grain-opacity: 0.075;
+  --halftone-color: rgba(246, 239, 226, 0.09);
+  --art-filter: grayscale(100%) sepia(22%) contrast(1.16) brightness(0.92);
+  --art-tint: rgba(245, 158, 11, 0.2);
+}
+
+html[data-theme="silver"] {
+  --bg: #090a0c;
+  --bg-elevated: #111317;
+  --bg-panel: #16191f;
+  --bg-header: rgba(9, 10, 12, 0.9);
+  --fg: #f2f4f7;
+  --fg-muted: #98a0ad;
+  --fg-subtle: #646c78;
+  --border: rgba(242, 244, 247, 0.14);
+  --border-strong: rgba(242, 244, 247, 0.36);
+  --accent: #e2e8f0;
+  --accent-soft: rgba(226, 232, 240, 0.14);
+  --accent-glow: rgba(226, 232, 240, 0.25);
+  --accent-fg: #090a0c;
+  --sprocket: #040506;
+  --grain-opacity: 0.08;
+  --halftone-color: rgba(242, 244, 247, 0.08);
+  --art-filter: grayscale(100%) contrast(1.28) brightness(0.94);
+  --art-tint: rgba(226, 232, 240, 0.1);
+}
+
+html[data-theme="proof"] {
+  --bg: #f3efe6;
+  --bg-elevated: #ebe5d8;
+  --bg-panel: #fbf8f1;
+  --bg-header: rgba(243, 239, 230, 0.92);
+  --fg: #121214;
+  --fg-muted: #4b4842;
+  --fg-subtle: #767168;
+  --border: rgba(18, 18, 20, 0.15);
+  --border-strong: rgba(18, 18, 20, 0.42);
+  --accent: #c81d25;
+  --accent-soft: rgba(200, 29, 37, 0.11);
+  --accent-glow: rgba(200, 29, 37, 0.18);
+  --accent-fg: #fffaf7;
+  --sprocket: #d7d0c1;
+  --grain-opacity: 0.045;
+  --halftone-color: rgba(18, 18, 20, 0.08);
+  --art-filter: grayscale(100%) contrast(1.18);
+  --art-tint: rgba(200, 29, 37, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-display: var(--font-anton);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-kanji: var(--font-shippori-mincho);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY HELPERS
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.font-kanji {
+  font-family: var(--font-shippori-mincho), serif;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* ==========================================================================
+   ANALOG DARKROOM + MANGA TEXTURES
+   ========================================================================== */
+
+/* Subtle 35mm Film Grain Overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Manga Halftone Screentone Pattern */
+.halftone-bg {
+  background-image: radial-gradient(var(--halftone-color) 1.15px, transparent 1.15px);
+  background-size: 9px 9px;
+}
+
+/* 35mm Film Sprocket Holes Strip */
+.sprocket-strip {
+  height: 18px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    var(--sprocket) 10px,
+    var(--sprocket) 22px,
+    transparent 22px,
+    transparent 34px
+  );
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+/* Safelight radial ambient glow */
+.safelight-glow {
+  background: radial-gradient(
+    ellipse 55% 48% at 72% 38%,
+    var(--accent-glow),
+    transparent 72%
+  );
+}
+
+/* Ink Panel Frame */
+.manga-panel {
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-panel);
+  position: relative;
+}
+
+/* Negative-to-Developed Exposure Hover Effect */
+.darkroom-photo {
+  filter: var(--art-filter);
+  transition: filter 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .darkroom-photo {
+  filter: grayscale(15%) contrast(1.08) brightness(1.02);
+  transform: scale(1.03);
+}
+
+/* Marquee Strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   KINETIC DARKROOM ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Custom Native 28x28 White Katana Cursor + Pointer */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("/katana-cursor.png") 2 2, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  .cursor-pointer {
+    cursor: url("/katana-pointer.png") 4 2, pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+}
+
+/* Manga Katana Click Slash Effect */
+@keyframes katana-click-slash {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--slash-angle, -32deg)) scaleX(0.15) scaleY(1.3);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(-50%, -50%) rotate(var(--slash-angle, -32deg)) scaleX(1.08) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--slash-angle, -32deg)) scaleX(1.35) scaleY(0.18);
+    opacity: 0;
+  }
+}
+
+.katana-click-slash {
+  animation: katana-click-slash 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Scroll-Triggered Darkroom Reveals */
+.darkroom-reveal {
+  will-change: transform, opacity, filter;
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.darkroom-reveal[data-reveal="slide-up"][data-visible="false"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.darkroom-reveal[data-reveal="expose"][data-visible="false"] {
+  opacity: 0;
+  transform: scale(0.975);
+  filter: blur(8px) contrast(1.4);
+}
+
+.darkroom-reveal[data-reveal="shutter"][data-visible="false"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+.darkroom-reveal[data-reveal="stamp"][data-visible="false"] {
+  opacity: 0;
+  transform: scale(1.06) rotate(-1.2deg);
+}
+
+.darkroom-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Hero Kinetic Entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: hero-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stagger-2 {
+  animation: hero-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+.hero-stagger-3 {
+  animation: hero-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.hero-stagger-4 {
+  animation: hero-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+/* Pulsing Darkroom Safelight Beacon */
+@keyframes safelight-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.animate-safelight-pulse {
+  animation: safelight-pulse 2.2s ease-in-out infinite;
+}
+
+/* Ambient Float for Hero Frame */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-frame-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+/* Viewfinder Lock-On Card Hover + Scanline Sweep */
+.viewfinder-card {
+  position: relative;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewfinder-card:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: 0 18px 42px -18px var(--accent-glow);
+}
+
+.viewfinder-card::before,
+.viewfinder-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 20;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewfinder-card::before {
+  top: 6px;
+  left: 6px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: translate3d(-4px, -4px, 0);
+}
+
+.viewfinder-card::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: translate3d(4px, 4px, 0);
+}
+
+.viewfinder-card:hover::before,
+.viewfinder-card:hover::after {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Safelight Scan-Line Sweep on Photo Hover */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+.group:hover .scanline-sweep {
+  animation: scan-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Interactive Negative Inversion Mode */
+.negative-invert {
+  filter: invert(1) contrast(1.2) grayscale(100%) !important;
+}
+
+/* Aperture Circular Theme Wipe */
+@keyframes aperture-wipe-anim {
+  0% {
+    clip-path: circle(0% at 88% 32px);
+    opacity: 0.92;
+  }
+  45% {
+    clip-path: circle(150% at 88% 32px);
+    opacity: 0.85;
+  }
+  100% {
+    clip-path: circle(150% at 88% 32px);
+    opacity: 0;
+  }
+}
+
+.aperture-wipe {
+  animation: aperture-wipe-anim 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Perspective Container */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Evidence Board Red-String Animated Pulse */
+@keyframes string-dash-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.evidence-string-pulse {
+  animation: string-dash-flow 1.1s linear infinite;
+}
+
+/* Katana Scabbard Unsheathing & Steel Blade Glint */
+.katana-saya {
+  transform: translate3d(0%, 0, 0);
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+  will-change: transform;
+}
+
+.katana-row:hover .katana-saya,
+.katana-row[data-drawn="true"] .katana-saya {
+  transform: translate3d(102%, 0, 0);
+  pointer-events: none;
+}
+
+@keyframes katana-steel-glint {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(760%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.katana-row:hover .katana-glint,
+.katana-row[data-drawn="true"] .katana-glint {
+  animation: katana-steel-glint 820ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+/* Custom Thin Scrollbar for Horizontal Contact Sheet */
+.film-rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.film-rail::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+}
+
+.film-rail::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+.film-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: MOTION OFF OVERRIDE
+   ========================================================================== */
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
