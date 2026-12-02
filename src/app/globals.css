@@ -108,6 +108,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--fg);
+  overflow-x: clip;
 }
 
 body {

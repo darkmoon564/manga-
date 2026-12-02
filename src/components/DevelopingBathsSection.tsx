@@ -198,7 +198,7 @@ export function DevelopingBathsSection() {
 
             {/* Top Plate Index Strip (Always peeks cleanly when next plate stacks over it!) */}
             <div
-              className="relative flex items-center justify-between border-b px-5 py-2.5 sm:px-10 lg:px-16"
+              className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-5 py-2.5 sm:px-10 lg:px-16"
               style={{ borderColor: "var(--border)" }}
             >
               <div className="flex items-center gap-3">
@@ -253,7 +253,7 @@ export function DevelopingBathsSection() {
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap items-center gap-2.5 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+                  <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-t pt-4" style={{ borderColor: "var(--border)" }}>
                     <span
                       className="font-mono-tech border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
                       style={{

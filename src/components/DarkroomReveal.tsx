@@ -81,7 +81,7 @@ export function DarkroomReveal({
       data-reveal={variant}
       data-visible={revealed || !motionEnabled ? "true" : "false"}
       style={{ transitionDelay: revealed && motionEnabled ? `${delayMs}ms` : "0ms" }}
-      className={`darkroom-reveal ${className}`}
+      className={`darkroom-reveal min-w-0 ${className}`}
     >
       {children}
     </div>

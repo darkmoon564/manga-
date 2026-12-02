@@ -195,7 +195,7 @@ export function StoryAndLogSection() {
         {/* Part 2: 35mm Film-Track Career Timeline + Stamped Darkroom Lab Receipt Certifications */}
         <div className="mt-20 grid gap-12 lg:grid-cols-12">
           {/* Left 7 Cols: Vertical 35mm Film-Track Timeline */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border)" }}>
               <p className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
                 FIELD LOG // 35MM CAREER TIMELINE
@@ -308,7 +308,7 @@ export function StoryAndLogSection() {
           </div>
 
           {/* Right 5 Cols: Stamped Darkroom Lab Receipt Certifications */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border)" }}>
               <p className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
                 EXPOSURE LOG // LAB RECEIPTS
@@ -426,7 +426,7 @@ export function StoryAndLogSection() {
                         href={exp.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative block overflow-hidden border px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[0_14px_32px_-16px_var(--accent-glow)]"
+                        className="group relative block w-full min-w-0 overflow-hidden border px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[0_14px_32px_-16px_var(--accent-glow)]"
                         style={{
                           borderColor: "var(--border-strong)",
                           backgroundColor: "var(--bg-panel)",
@@ -436,7 +436,7 @@ export function StoryAndLogSection() {
                       </a>
                     ) : (
                       <div
-                        className="group relative block overflow-hidden border px-5 py-4 transition-all duration-300 hover:border-[var(--accent)]"
+                        className="group relative block w-full min-w-0 overflow-hidden border px-5 py-4 transition-all duration-300 hover:border-[var(--accent)]"
                         style={{
                           borderColor: "var(--border-strong)",
                           backgroundColor: "var(--bg-panel)",

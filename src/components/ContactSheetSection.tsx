@@ -187,13 +187,13 @@ export function ContactSheetSection() {
 
                     {/* Metrics Row */}
                     <div
-                      className="mt-4 grid grid-cols-3 gap-2 border-y py-3"
+                      className="mt-4 grid grid-cols-3 gap-x-3 gap-y-2 border-y py-3"
                       style={{ borderColor: "var(--border)" }}
                     >
                       {frame.metrics.map((m) => (
-                        <div key={m.label}>
-                          <p className="font-mono-tech text-xs font-bold">{m.value}</p>
-                          <p className="font-mono-tech text-[9px] uppercase tracking-wider" style={{ color: "var(--fg-subtle)" }}>
+                        <div key={m.label} className="min-w-0">
+                          <p className="font-mono-tech break-words text-[11px] font-bold leading-tight sm:text-xs">{m.value}</p>
+                          <p className="font-mono-tech mt-0.5 text-[9px] uppercase tracking-wider" style={{ color: "var(--fg-subtle)" }}>
                             {m.label}
                           </p>
                         </div>
