@@ -59,8 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="crimson"
-      data-motion="on"
+      suppressHydrationWarning
       className={`${anton.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

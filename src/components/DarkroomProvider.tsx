@@ -55,8 +55,28 @@ export function DarkroomProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Always keep <html> attributes strictly synced with React state
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-motion", motionEnabled ? "on" : "off");
+  }, [motionEnabled]);
+
+  useEffect(() => {
+    if (overdrive) {
+      document.documentElement.setAttribute("data-overdrive", "on");
+    } else {
+      document.documentElement.removeAttribute("data-overdrive");
+    }
+  }, [overdrive]);
+
   const setTheme = (next: SafelightTheme) => {
-    if (next === theme) return;
+    if (next === theme) {
+      document.documentElement.setAttribute("data-theme", next);
+      return;
+    }
 
     if (motionEnabled) {
       setWipeColor(WIPE_COLORS[next]);
