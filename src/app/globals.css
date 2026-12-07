@@ -90,6 +90,80 @@ html[data-theme="proof"] {
   --art-tint: rgba(200, 29, 37, 0.12);
 }
 
+/* Secret 5th Theme: Raw X-Ray / Cyan Film Negative (unlocked via 5x click on 35MM) */
+html[data-theme="xray"] {
+  --bg: #03080d;
+  --bg-elevated: #06111a;
+  --bg-panel: #081722;
+  --bg-header: rgba(3, 8, 13, 0.9);
+  --fg: #e2fbff;
+  --fg-muted: #7dd3fc;
+  --fg-subtle: #38bdf8;
+  --border: rgba(34, 211, 238, 0.2);
+  --border-strong: rgba(34, 211, 238, 0.45);
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-glow: rgba(34, 211, 238, 0.42);
+  --accent-fg: #03080d;
+  --sprocket: #020508;
+  --grain-opacity: 0.07;
+  --halftone-color: rgba(34, 211, 238, 0.12);
+  --art-filter: invert(1) grayscale(100%) contrast(1.22) brightness(0.95);
+  --art-tint: rgba(34, 211, 238, 0.26);
+}
+
+/* Per-Theme Secret Bankai / Overdrive Palettes (matches every active theme cleanly!) */
+html[data-theme="crimson"][data-overdrive="on"],
+html:not([data-theme])[data-overdrive="on"] {
+  --bg: #050102;
+  --bg-elevated: #110306;
+  --bg-panel: #180509;
+  --accent: #ff1738;
+  --accent-soft: rgba(255, 23, 56, 0.24);
+  --accent-glow: rgba(255, 23, 56, 0.58);
+  --border-strong: rgba(255, 23, 56, 0.5);
+}
+
+html[data-theme="amber"][data-overdrive="on"] {
+  --bg: #080501;
+  --bg-elevated: #140d03;
+  --bg-panel: #1b1204;
+  --accent: #ffae00;
+  --accent-soft: rgba(255, 174, 0, 0.24);
+  --accent-glow: rgba(255, 174, 0, 0.55);
+  --border-strong: rgba(255, 174, 0, 0.5);
+}
+
+html[data-theme="silver"][data-overdrive="on"] {
+  --bg: #020304;
+  --bg-elevated: #0b0d11;
+  --bg-panel: #11141a;
+  --accent: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.2);
+  --accent-glow: rgba(255, 255, 255, 0.48);
+  --border-strong: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="proof"][data-overdrive="on"] {
+  --bg: #faf7f0;
+  --bg-elevated: #f2ece0;
+  --bg-panel: #ffffff;
+  --accent: #d90429;
+  --accent-soft: rgba(217, 4, 41, 0.16);
+  --accent-glow: rgba(217, 4, 41, 0.35);
+  --border-strong: rgba(217, 4, 41, 0.55);
+}
+
+html[data-theme="xray"][data-overdrive="on"] {
+  --bg: #010509;
+  --bg-elevated: #030e17;
+  --bg-panel: #051524;
+  --accent: #00f5ff;
+  --accent-soft: rgba(0, 245, 255, 0.24);
+  --accent-glow: rgba(0, 245, 255, 0.62);
+  --border-strong: rgba(0, 245, 255, 0.58);
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--fg);
@@ -299,6 +373,65 @@ body {
 .katana-click-slash {
   animation: katana-click-slash 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
+}
+
+/* Rapid-Click Katana Combo Pop */
+@keyframes combo-pop {
+  0% {
+    transform: translate(-50%, -10%) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -65%) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -135%) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.katana-combo-pop {
+  animation: combo-pop 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Bankai Full-Screen Diagonal Cut-In */
+@keyframes bankai-flash {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.bankai-cutin {
+  animation: bankai-flash 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Camera Light-Leak White Flash */
+@keyframes light-leak-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.light-leak-flash {
+  animation: light-leak-flash 520ms ease-out forwards;
 }
 
 /* Scroll-Triggered Darkroom Reveals */

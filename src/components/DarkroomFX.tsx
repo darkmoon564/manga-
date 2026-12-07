@@ -8,23 +8,39 @@ interface SlashBurst {
   x: number;
   y: number;
   angle: number;
+  boosted: boolean;
+}
+
+interface ComboPop {
+  id: number;
+  x: number;
+  y: number;
+  label: string;
 }
 
 const SLASH_ANGLES = [-34, -18, 28, -44];
 
+function getComboLabel(count: number): string {
+  if (count >= 10) return `${count} HIT · IAIDO 卍`;
+  if (count >= 5) return `${count} HIT · 斬!`;
+  return `${count} HIT!`;
+}
+
 /**
- * 1. KatanaClickSlash: Razor-sharp glowing manga katana slash arc on click.
+ * 1. KatanaClickSlash + Rapid-Click Combo Counter (3+ rapid clicks).
  * 2. SafelightSpotlight: Subtle ambient darkroom safelight aura following the pointer.
  * 3. ScrollProgressBar: Thin top 35mm exposure progress rail.
- * 4. AperturePreloader: Fast once-per-session "DEVELOPING ROLL 01" shutter reveal.
  */
 export function DarkroomFX() {
-  const { motionEnabled } = useDarkroom();
+  const { motionEnabled, overdrive } = useDarkroom();
   const [scrollPct, setScrollPct] = useState(0);
   const [slashes, setSlashes] = useState<SlashBurst[]>([]);
+  const [combos, setCombos] = useState<ComboPop[]>([]);
 
   const glowRef = useRef<HTMLDivElement>(null);
   const slashIdRef = useRef(0);
+  const comboCountRef = useRef(0);
+  const lastClickTimeRef = useRef(0);
 
   // 1. Scroll progress tracker
   useEffect(() => {
@@ -43,7 +59,7 @@ export function DarkroomFX() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 3. Soft Safelight Aura + Katana Click Slash Effect
+  // 2. Soft Safelight Aura + Katana Click Slash + Rapid-Click Combo Counter
   useEffect(() => {
     if (!motionEnabled || typeof window === "undefined") return;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -72,11 +88,33 @@ export function DarkroomFX() {
 
       const id = ++slashIdRef.current;
       const angle = SLASH_ANGLES[id % SLASH_ANGLES.length];
-      setSlashes((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY, angle }]);
+      // Show only one crisp slash at a time
+      setSlashes([{ id, x: e.clientX, y: e.clientY, angle, boosted: overdrive }]);
 
       window.setTimeout(() => {
         setSlashes((prev) => prev.filter((s) => s.id !== id));
       }, 420);
+
+      // Rapid-click combo tracking (within 680ms)
+      const now = Date.now();
+      if (now - lastClickTimeRef.current <= 680) {
+        comboCountRef.current += 1;
+      } else {
+        comboCountRef.current = 1;
+      }
+      lastClickTimeRef.current = now;
+
+      if (comboCountRef.current >= 3) {
+        if (comboCountRef.current === 3) {
+          window.dispatchEvent(new CustomEvent("darkroom-secret-found", { detail: "combo" }));
+        }
+        const comboId = id;
+        const label = getComboLabel(comboCountRef.current);
+        setCombos([{ id: comboId, x: e.clientX, y: e.clientY - 18, label }]);
+        window.setTimeout(() => {
+          setCombos((prev) => prev.filter((c) => c.id !== comboId));
+        }, 880);
+      }
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -88,7 +126,7 @@ export function DarkroomFX() {
       window.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [motionEnabled]);
+  }, [motionEnabled, overdrive]);
 
   return (
     <>
@@ -136,21 +174,46 @@ export function DarkroomFX() {
               } as React.CSSProperties
             }
           >
-            <svg width="110" height="28" viewBox="0 0 110 28" fill="none">
-              {/* Outer Accent Slash Aura */}
+            <svg
+              width={s.boosted ? 160 : 110}
+              height={s.boosted ? 38 : 28}
+              viewBox="0 0 110 28"
+              fill="none"
+            >
               <path
                 d="M2 16 Q55 3 108 14 Q55 12 2 16 Z"
                 fill="var(--accent)"
-                opacity="0.88"
-                style={{ filter: "drop-shadow(0 0 8px var(--accent))" }}
+                opacity="0.92"
+                style={{ filter: "drop-shadow(0 0 10px var(--accent))" }}
               />
-              {/* Razor-Sharp White Blade Core */}
               <path d="M8 15 Q55 6 102 14 Q55 11 8 15 Z" fill="#FFFFFF" />
-              {/* Tiny Ink Sparks */}
               <circle cx="24" cy="7" r="1.5" fill="var(--accent)" />
               <circle cx="84" cy="20" r="1.4" fill="#FFFFFF" />
               <circle cx="62" cy="4" r="1.1" fill="var(--accent)" />
             </svg>
+          </div>
+        ))}
+
+      {/* Rapid-Click Katana Combo Callouts */}
+      {motionEnabled &&
+        combos.map((c) => (
+          <div
+            key={c.id}
+            aria-hidden="true"
+            className="katana-combo-pop pointer-events-none fixed z-[91] select-none"
+            style={{ left: `${c.x}px`, top: `${c.y}px` }}
+          >
+            <span
+              className="font-display whitespace-nowrap border px-2 py-0.5 text-lg uppercase tracking-wider shadow-lg"
+              style={{
+                borderColor: "var(--accent)",
+                backgroundColor: "rgba(11, 11, 14, 0.9)",
+                color: "var(--accent)",
+                textShadow: "0 0 12px var(--accent-glow)",
+              }}
+            >
+              {c.label}
+            </span>
           </div>
         ))}
     </>

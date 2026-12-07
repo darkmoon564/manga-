@@ -22,11 +22,31 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const { theme, setTheme, motionEnabled, toggleMotion } = useDarkroom();
+  const { theme, setTheme, motionEnabled, toggleMotion, xrayUnlocked, unlockXray } = useDarkroom();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [flash, setFlash] = useState(false);
+
+  const visibleSafelights = xrayUnlocked
+    ? [...SAFELIGHTS, { id: "xray" as SafelightTheme, label: "X-Ray Negative (Secret)", swatch: "#22d3ee" }]
+    : SAFELIGHTS;
+
+  const handle35mmClick = () => {
+    if (motionEnabled) {
+      setFlash(true);
+      window.setTimeout(() => setFlash(false), 540);
+    }
+    unlockXray();
+    window.dispatchEvent(new CustomEvent("darkroom-secret-found", { detail: "xray" }));
+  };
 
   return (
     <>
+      {flash && (
+        <div
+          aria-hidden="true"
+          className="light-leak-flash pointer-events-none fixed inset-0 z-[130] bg-white"
+        />
+      )}
       <header
         className="sticky top-0 z-50 border-b transition-colors"
         style={{
@@ -37,13 +57,13 @@ export function Navbar() {
         }}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand / Film Roll Marker */}
-          <Link
-            href="/#opening"
-            className="group flex items-center gap-3 focus:outline-none"
-          >
-            <span
-              className="font-mono-tech inline-flex items-center justify-center border px-2 py-0.5 text-[11px] font-semibold tracking-widest uppercase transition-colors"
+          {/* Brand / Film Roll Marker (Click 35MM once to trigger secret X-Ray theme) */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handle35mmClick}
+              title="35MM Canister"
+              className="font-mono-tech inline-flex items-center justify-center border px-2 py-0.5 text-[11px] font-semibold tracking-widest uppercase transition-transform hover:scale-105 focus:outline-none"
               style={{
                 borderColor: "var(--accent)",
                 color: "var(--accent)",
@@ -51,11 +71,14 @@ export function Navbar() {
               }}
             >
               35MM
-            </span>
-            <span className="font-mono-tech text-sm font-medium tracking-tight">
+            </button>
+            <Link
+              href="/#opening"
+              className="font-mono-tech text-sm font-medium tracking-tight transition-colors hover:text-[var(--accent)] focus:outline-none"
+            >
               {PORTFOLIO.brand.handle}
-            </span>
-          </Link>
+            </Link>
+          </div>
 
           {/* Desktop Navigation */}
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
@@ -82,7 +105,7 @@ export function Navbar() {
               role="group"
               aria-label="Safelight theme filter"
             >
-              {SAFELIGHTS.map((s) => {
+              {visibleSafelights.map((s) => {
                 const active = theme === s.id;
                 return (
                   <button
@@ -199,7 +222,7 @@ export function Navbar() {
                 Safelight Filter
               </span>
               <div className="flex items-center gap-2.5">
-                {SAFELIGHTS.map((s) => (
+                {visibleSafelights.map((s) => (
                   <button
                     key={s.id}
                     type="button"

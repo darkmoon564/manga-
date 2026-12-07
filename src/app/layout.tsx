@@ -9,6 +9,7 @@ import {
 import "./globals.css";
 import { DarkroomProvider } from "@/components/DarkroomProvider";
 import { DarkroomPreloader } from "@/components/DarkroomPreloader";
+import { DarkroomEasterEggs } from "@/components/DarkroomEasterEggs";
 import { DarkroomFX } from "@/components/DarkroomFX";
 import { DarkroomAtmosphere } from "@/components/DarkroomAtmosphere";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -65,6 +66,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <DarkroomProvider>
           <DarkroomPreloader />
+          <DarkroomEasterEggs />
           <SmoothScroll />
           <DarkroomAtmosphere />
           <div className="film-grain" aria-hidden="true" />

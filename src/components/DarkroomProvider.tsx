@@ -8,32 +8,41 @@ interface DarkroomContextValue {
   setTheme: (theme: SafelightTheme) => void;
   motionEnabled: boolean;
   toggleMotion: () => void;
+  xrayUnlocked: boolean;
+  unlockXray: () => void;
+  overdrive: boolean;
+  toggleOverdrive: () => void;
 }
 
 const DarkroomContext = createContext<DarkroomContextValue | null>(null);
 
-const VALID_THEMES: SafelightTheme[] = ["crimson", "amber", "silver", "proof"];
+const PERSISTENT_THEMES: SafelightTheme[] = ["crimson", "amber", "silver", "proof"];
 
 const WIPE_COLORS: Record<SafelightTheme, string> = {
   crimson: "#e63946",
   amber: "#f59e0b",
   silver: "#d4dce6",
   proof: "#f3efe6",
+  xray: "#22d3ee",
 };
 
 export function DarkroomProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<SafelightTheme>("crimson");
   const [motionEnabled, setMotionEnabled] = useState<boolean>(true);
   const [wipeColor, setWipeColor] = useState<string | null>(null);
+  const [xrayUnlocked, setXrayUnlocked] = useState<boolean>(false);
+  const [overdrive, setOverdrive] = useState<boolean>(false);
 
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem("darkroom-theme") as SafelightTheme | null;
-      if (savedTheme && VALID_THEMES.includes(savedTheme)) {
+      if (savedTheme && PERSISTENT_THEMES.includes(savedTheme)) {
         setThemeState(savedTheme);
         document.documentElement.setAttribute("data-theme", savedTheme);
       } else {
+        setThemeState("crimson");
         document.documentElement.setAttribute("data-theme", "crimson");
+        localStorage.removeItem("darkroom-xray");
       }
 
       const savedMotion = localStorage.getItem("darkroom-motion");
@@ -63,11 +72,31 @@ export function DarkroomProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.setAttribute("data-theme", next);
     }
 
-    try {
-      localStorage.setItem("darkroom-theme", next);
-    } catch {
-      // ignore storage errors
+    // Never persist the secret cyan "xray" theme across visits; reset to default crimson next visit
+    if (next !== "xray") {
+      try {
+        localStorage.setItem("darkroom-theme", next);
+      } catch {
+        // ignore storage errors
+      }
     }
+  };
+
+  const unlockXray = () => {
+    setXrayUnlocked(true);
+    setTheme("xray");
+  };
+
+  const toggleOverdrive = () => {
+    setOverdrive((prev) => {
+      const next = !prev;
+      if (next) {
+        document.documentElement.setAttribute("data-overdrive", "on");
+      } else {
+        document.documentElement.removeAttribute("data-overdrive");
+      }
+      return next;
+    });
   };
 
   const toggleMotion = () => {
@@ -84,7 +113,18 @@ export function DarkroomProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <DarkroomContext.Provider value={{ theme, setTheme, motionEnabled, toggleMotion }}>
+    <DarkroomContext.Provider
+      value={{
+        theme,
+        setTheme,
+        motionEnabled,
+        toggleMotion,
+        xrayUnlocked,
+        unlockXray,
+        overdrive,
+        toggleOverdrive,
+      }}
+    >
       {children}
       {wipeColor && (
         <div

@@ -30,14 +30,20 @@ export function Footer() {
           className="grid gap-10 border-b pb-12 md:grid-cols-12"
           style={{ borderColor: "var(--border)" }}
         >
-          {/* Left: End-of-Roll Stamp & Colophon */}
+          {/* Left: End-of-Roll Stamp & Colophon (Click badge for secret Frame 37A) */}
           <div className="md:col-span-5">
-            <div className="inline-flex items-center gap-2.5 border px-3 py-1" style={{ borderColor: "var(--accent)", backgroundColor: "var(--accent-soft)" }}>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-frame-37"))}
+              title="End of Roll 01..."
+              className="inline-flex items-center gap-2.5 border px-3 py-1 transition-all duration-300 hover:scale-[1.03]"
+              style={{ borderColor: "var(--accent)", backgroundColor: "var(--accent-soft)" }}
+            >
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
               <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: "var(--accent)" }}>
                 END OF ROLL 01 // 暗室記録
               </span>
-            </div>
+            </button>
 
             <p className="font-editorial mt-5 text-2xl leading-snug sm:text-3xl">
               Built with ink, darkroom discipline, and production-grade AI engineering.
@@ -133,9 +139,23 @@ export function Footer() {
             <span className="font-mono-tech text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-subtle)" }}>
               © 2026 {PORTFOLIO.brand.name} · ALL EXPOSURES RESERVED
             </span>
-            <span className="font-mono-tech text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-muted)" }}>
-              {PORTFOLIO.brand.isoLabel} · {PORTFOLIO.brand.location}
-            </span>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-secrets-hints"))}
+                className="font-mono-tech border px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                style={{
+                  borderColor: "var(--border-strong)",
+                  backgroundColor: "var(--bg-elevated)",
+                  color: "var(--fg-muted)",
+                }}
+              >
+                [ ? ] 5 Secrets
+              </button>
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-muted)" }}>
+                {PORTFOLIO.brand.isoLabel} · {PORTFOLIO.brand.location}
+              </span>
+            </div>
           </div>
         </div>
       </div>

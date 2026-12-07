@@ -1,4 +1,4 @@
-export type SafelightTheme = "crimson" | "amber" | "silver" | "proof";
+export type SafelightTheme = "crimson" | "amber" | "silver" | "proof" | "xray";
 
 export interface ProjectFrame {
   slug: string;
